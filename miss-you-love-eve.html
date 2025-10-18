@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Miss You, Love Eve 💌</title>
+  <style>
+    :root{--bg:#fff0f6;--accent:#ff6b9a;--paper:#fff;--shadow:rgba(0,0,0,0.12)}
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;color:#333}
+    body{
+      background: radial-gradient(circle at 10% 10%, #fff6f9 0%, var(--bg) 30%), linear-gradient(180deg,#fff,#fff0f6 120%);
+      overflow:hidden;display:flex;align-items:center;justify-content:center;padding:40px
+    }
+
+    .hearts {position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+    .hearts i{position:absolute;font-style:normal;opacity:.95;transform-origin:center bottom;filter:drop-shadow(0 6px 12px rgba(0,0,0,0.06));}
+
+    .stage{position:relative;z-index:5;width:360px;max-width:90vw}
+    .card{background:linear-gradient(180deg,#fff,#fffefc);border-radius:18px;padding:28px 22px;box-shadow:0 12px 30px var(--shadow);display:flex;flex-direction:column;align-items:center}
+
+    .title{font-weight:700;font-size:20px;margin:0 0 12px;color:#6b1b3a;letter-spacing:0.2px}
+    .subtitle{font-size:13px;color:#8a3a58;margin-bottom:18px}
+
+    .envelope{width:260px;height:160px;position:relative;cursor:pointer;transition:transform .25s ease;}
+    .envelope:active{transform:translateY(2px)}
+
+    .envelope .shell{position:absolute;inset:0;border-radius:12px;background:linear-gradient(180deg,#fff 0%, #fff 60%);box-shadow:0 8px 20px rgba(107,27,58,0.12);overflow:hidden}
+    .flap{position:absolute;left:0;right:0;top:0;height:64px;background:linear-gradient(180deg,#ff9ab8,#ff6b9a);display:flex;align-items:center;justify-content:center;color:white;font-size:22px;transform-origin:top center;transition:transform .5s cubic-bezier(.2,.9,.2,1)}
+    .flap .heart{font-size:22px}
+
+    .body{position:absolute;left:12px;right:12px;top:56px;bottom:12px;background:linear-gradient(180deg,#fff,#fffaf8);border-radius:10px;padding:10px;display:flex;align-items:flex-start;justify-content:center}
+
+    .paper{width:88%;height:92%;background:var(--paper);border-radius:8px;padding:14px 16px;box-shadow:0 8px 20px rgba(0,0,0,0.06);overflow:auto;transform:translateY(18px) scale(.98);opacity:0;transition:all .45s cubic-bezier(.2,.9,.2,1);position:relative}
+    .envelope.open .flap{transform:rotateX(-180deg)}
+    .envelope.open .paper{transform:translateY(0) scale(1);opacity:1}
+
+    .paper .message{white-space:pre-wrap;font-size:14px;line-height:1.55;color:#4a2633}
+
+    .hint{font-size:12px;color:#a34a6b;margin-top:12px}
+
+    .corner-heart{position:absolute;right:10px;top:8px;font-size:16px}
+
+    @media (max-width:420px){.envelope{width:88vw;height:150px}}
+
+    @keyframes floatUp{0%{transform:translateY(120vh) scale(0.8) rotate(0deg);opacity:0}10%{opacity:1}100%{transform:translateY(-40vh) scale(1.1) rotate(360deg);opacity:0.96}}
+  </style>
+</head>
+<body>
+  <div class="hearts" id="hearts"></div>
+
+  <div class="stage">
+    <div class="card">
+      <h1 class="title">A Little Note For France</h1>
+      <div class="subtitle">Click the envelope baby ❤️</div>
+
+      <div class="envelope" id="envelope" role="button" aria-pressed="false" tabindex="0">
+        <div class="shell">
+          <div class="flap"><span class="heart">💌</span></div>
+          <div class="body">
+            <div class="paper" id="paper" aria-hidden="true">
+              <div class="corner-heart">💞</div>
+              <div class="message" id="message">
+hey baby 🥺💌 i’ve been missing you so much ever since i got home... it actually feels so empty without you here. i keep catching myself smiling like an idiot remembering your face, your laugh, that warm hug of yours that always makes me melt, My precious lil one oh god I'm so in love🫶🏻
+
+i swear i just wanna see you right now—hold your hand, kiss your face all over, bury my head in your chest and just stay there forever 🥹 i miss your scent, that comfort only you have, and god i miss biting your arms for fun 😚 you always act all dramatic but i know you secretly love it haha
+
+and don’t even get me started on how badly i wanna squeeze your tata’s again 😂 they’re too irresistible okay??Take care pattu <3
+
+you’re my favourite person in the whole damn world, baby. i love you more than words could ever explain, and i just can’t wait to be wrapped up in you again soon 💞✨
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hint">Tip: click again to close. Tap outside to close too.</div>
+    </div>
+  </div>
+
+  <script>
+    const heartsContainer = document.getElementById('hearts');
+    const heartEmojis = ['💖','💞','💓','💗','💘','❣️'];
+    function random(min,max){return Math.random()*(max-min)+min}
+    for(let i=0;i<20;i++){
+      const span = document.createElement('i');
+      const emoji = heartEmojis[Math.floor(Math.random()*heartEmojis.length)];
+      span.textContent = emoji;
+      const size = Math.floor(random(14,36));
+      span.style.fontSize = size+'px';
+      span.style.left = random(-10,100)+'%';
+      span.style.bottom = random(-20, -5)+'%';
+      span.style.opacity = random(0.6,0.98);
+      const dur = random(8,20);
+      span.style.animation = `floatUp ${dur}s linear ${random(0,6)}s infinite`; 
+      span.style.transform = `translateY(0)`;
+      heartsContainer.appendChild(span);
+    }
+
+    const envelope = document.getElementById('envelope');
+    const paper = document.getElementById('paper');
+
+    function setOpen(state){
+      envelope.classList.toggle('open', state);
+      envelope.setAttribute('aria-pressed', state? 'true':'false');
+      paper.setAttribute('aria-hidden', state? 'false':'true');
+    }
+
+    envelope.addEventListener('click', (e)=>{
+      const isOpen = envelope.classList.contains('open');
+      setOpen(!isOpen);
+      e.stopPropagation();
+    });
+
+    document.addEventListener('click', (e)=>{
+      if(!envelope.contains(e.target)) setOpen(false);
+    });
+
+    envelope.addEventListener('keydown', (e)=>{
+      if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); envelope.click(); }
+      if(e.key === 'Escape') setOpen(false);
+    });
+  </script>
+</body>
+</html>
